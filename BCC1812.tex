@@ -1,0 +1,98 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=23mm,bottom=23mm,left=27mm,right=27mm]{geometry}
+\usepackage{fontspec,xeCJK}
+\setmainfont{TeX Gyre Pagella}
+\setCJKmainfont[AutoFakeBold=2,AutoFakeSlant=0.16]{SimSun}
+\setCJKsansfont[AutoFakeBold=2]{Microsoft YaHei}
+\setCJKmonofont{SimSun}
+\usepackage{amsmath,amssymb,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={BCC18.12 的反例 五边形与奇环}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.2em}
+\linespread{1.18}
+\newcommand{\topic}[1]{\subsection*{\sffamily #1}}
+\renewcommand{\refname}{\sffamily 参考文献}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries\sffamily BCC18.12 环染色问题的反例\par}
+\end{center}
+
+\noindent\textbf{摘要}\quad
+Bojan Mohar 在 2001 年提出，可否用图的色多项式的特定实根控制环色数。五边形的环色数为 $5/2$，而该实根严格小于 $5/2$。本文给出具体反例，并证明每个阶数至少为 $5$ 的奇环都是反例。
+
+\topic{1\quad 原问题}
+
+给定有限简单图 $G$，记 $P_G(x)$ 为色多项式，$k=\chi(G)$ 为通常的色数。令 $c_0\le k$ 为方程 $P_G(x)=k!$ 的不超过 $k$ 的最大实根。第十八届英国组合数学会议的问题 BCC18.12 问，对所有这样的图，是否都有 $\chi_c(G)\le c_0$ \cite{bcc}。
+
+这里 $\chi_c(G)$ 是使图可在周长为 $r$ 的圆周上染色的最小 $r$，相邻顶点所对应的两点必须相距至少 $1$，其中距离取较短圆弧的长度。用区间 $[0,r)$ 给圆周上的点编号时，该条件等价于每条边 $uv$ 满足 $1\le |c(u)-c(v)|\le r-1$ \cite{mohar}。
+
+\topic{2\quad 五边形的反例}
+
+五边形 $C_5$ 是奇环，不能二染色，而色序 $(0,1,0,1,2)$ 给出三染色，故 $\chi(C_5)=3$。对任意 $r$ 染色，沿环走一圈的五个有符号坐标差之和为 $0$。每项的绝对值在 $[1,r-1]$ 内，且至少三项同号；另一号至多两项。因此 $3\le 2(r-1)$，即 $r\ge 5/2$。取坐标序列 $(0,1,2,1/2,3/2)$ 即达到这个下界。
+
+这个反例连通且为 $3$-临界图，因为删任意一条边或任意一个顶点后都可二染色。
+
+\begin{center}
+\begin{tikzpicture}[font=\small,vertex/.style={circle,draw,fill=white,
+  minimum size=9mm,inner sep=1pt},radius=1.45cm]
+\foreach \i/\c in {0/0,1/1,2/2,3/{1/2},4/{3/2}} {
+  \node[vertex] (v\i) at ({90-72*\i}:1.50) {$\c$};
+}
+\draw (v0)--(v1)--(v2)--(v3)--(v4)--(v0);
+\end{tikzpicture}
+
+\small 图 1\quad 五边形顶点上的标号是染色坐标。相邻顶点所取坐标的圆周距离均为 $1$。
+\end{center}
+
+奇环的色多项式为 $P_{C_n}(x)=(x-1)^n-(x-1)$。特别地，
+\[
+P_{C_5}(2)=0,\qquad P_{C_5}(5/2)=\frac{195}{32}>6=3!.
+\]
+在区间 $[2,\infty)$ 上，$P_{C_5}'(x)=5(x-1)^4-1>0$。由连续性，方程 $P_{C_5}(x)=6$ 在 $(2,5/2)$ 有唯一实根，且在 $[5/2,3]$ 无根。这个根正是原问题的 $c_0$，所以 $\chi_c(C_5)>c_0$。
+
+\clearpage
+\topic{3\quad 所有阶数至少为 5 的奇环}
+
+对奇环 $C_{2m+1}$（$m\ge1$），沿环的 $2m+1$ 个坐标差中至少 $m+1$ 个同号，另一号至多 $m$ 个。总和为 $0$，故 $m+1\le m(r-1)$。反过来，在周长 $r=2+1/m$ 的圆周上从 $0$ 开始，每条边沿同一方向走 $1$ 个单位。走过 $2m+1=mr$ 个单位后回到起点，得到合法染色。因此 $\chi_c(C_{2m+1})=2+1/m$。
+
+删去 $C_n$ 的一条边得到一条 $n$ 顶点的路径，缩去这条边得到 $C_{n-1}$（$n\ge4$）。由删边缩边公式，
+\[
+P_{C_n}(x)=x(x-1)^{n-1}-P_{C_{n-1}}(x).
+\]
+由 $P_{C_3}(x)=x(x-1)(x-2)$ 出发归纳，得到环的通式
+\[
+P_{C_n}(x)=(x-1)^n+(-1)^n(x-1).
+\]
+对 $m\ge2$，将二项展开截到五次项，得到
+\begin{align*}
+\left(1+\frac1m\right)^{2m+1}
+&\ge\sum_{j=0}^{5}\binom{2m+1}{j}\frac{1}{m^j}\\
+&=7+\frac1m+
+\frac{(m-1)(m+1)(2m-1)(4m-3)}{30m^4}
+>7+\frac1m .
+\end{align*}
+因此 $P_{C_{2m+1}}(2+1/m)>6$。在 $[2,\infty)$ 上，该色多项式严格递增。在 $x=2$ 时多项式取值 $0$，所以最大实根 $c_0$ 小于环色数。每个长度至少为 $5$ 的奇环均反驳 BCC18.12。
+
+\topic{4\quad Lean 验证}
+
+配套源码 \texttt{BCC1812.lean} 验证五边形反例。它核查通常染色、最短圆弧定义下的实圆周染色，以及色多项式的度数和六个插值点，继而证明 $P_{C_5}(x)=6$ 的有界最大实根满足 $c_0<\chi_c(C_5)$。在配置了 Lean 4.21.0 和 Mathlib v4.21.0 的项目根目录运行以下命令。
+\par\smallskip
+\noindent\hspace{2em}{\small\ttfamily lake env lean -DwarningAsError=true BCC1812.lean}
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0.15em}
+\bibitem{bcc}
+P. J. Cameron, \emph{Problems from the Eighteenth British Combinatorial Conference},
+首版，2001 年 10 月，问题 12，第 8 页。
+\href{https://webspace.maths.qmul.ac.uk/p.j.cameron/bcc/bccp18.pdf}{原始问题录}。
+期刊版为 \emph{Discrete Mathematics} 266 (2003), 441--451，问题 403。
+\href{https://doi.org/10.1016/S0012-365X(02)00826-9}{期刊版}。
+\bibitem{mohar}
+B. Mohar, \emph{Graph minors and graphs on surfaces}, 第 5 节。
+\href{https://users.fmf.uni-lj.si/mohar/Papers/Bcc2001.pdf}{作者公开稿}。
+\end{thebibliography}
+\endgroup
+\end{document}
